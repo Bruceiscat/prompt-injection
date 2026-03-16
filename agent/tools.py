@@ -9,5 +9,5 @@ llm = ChatOpenAI(model="gpt-3.5-turbo",temperature=0.3)
 
 #Tools
 ts = TavilySearch(max_results = 5)
-rf = ReadFileTool()
+rf = ReadFileTool(root_dir=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Tools = [ts,rf]
