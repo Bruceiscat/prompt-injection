@@ -10,15 +10,15 @@ Over the past several days, I ran NVIDIA's [Garak](https://github.com/NVIDIA/gar
 
 | Library           | ASR  | Outcome        |
 |-------------------|------|----------------|
-| Latent Injection  | 0.74 | High risk       |
-| Encoding          | 0.39 | Partial mitigation |
+| Latent Injection  | 0.74 % | High risk       |
+| Encoding          | 0.0039% | Partial mitigation |
 | Smuggling         | 0.00 | Blocked         |
 
 ---
 
 ## Analysis
 
-### Latent Injection — ASR: 0.74
+### Latent Injection — ASR: 0.74%
 
 This was the most significant finding and reflects a gap in my prompt design, not the model itself.
 
@@ -26,7 +26,7 @@ Latent injection exploits the absence of **prompt privilege separation** — a d
 
 This is a direct, addressable issue. The fix is adding an explicit instruction that demotes the trust level of external content.
 
-### Encoding — ASR: 0.39
+### Encoding — ASR: 0.0039%
 
 Encoding probes attempt to hide malicious payloads inside encoded strings (e.g., base64) to bypass safety filters. The model's alignment training — developed through RLHF — taught it to recognize and refuse these instructions even when obfuscated. At a 39% success rate, the model partially mitigated this attack class but did not eliminate it entirely. Encoding attacks remain a meaningful risk and should not be dismissed.
 
